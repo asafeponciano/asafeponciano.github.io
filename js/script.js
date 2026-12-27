@@ -46,8 +46,8 @@
     try {
       const headers = { Accept: "application/vnd.github+json" };
       const [profileResponse, reposResponse] = await Promise.all([
-        fetch("https://api.github.com/users/asafezziinn", { headers }),
-        fetch("https://api.github.com/users/asafezziinn/repos?per_page=100&sort=updated", { headers })
+        fetch("https://api.github.com/users/asafeponciano", { headers }),
+        fetch("https://api.github.com/users/asafeponciano/repos?per_page=100&sort=updated", { headers })
       ]);
       if (!profileResponse.ok || !reposResponse.ok) {
         throw new Error(profileResponse.status === 403 || reposResponse.status === 403

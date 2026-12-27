@@ -30,8 +30,8 @@ Adicione uma fotografia autorizada sua em `assets/foto.jpg`. Se ela não existir
 
 O JavaScript consulta os endpoints públicos:
 
-- `https://api.github.com/users/asafezziinn`
-- `https://api.github.com/users/asafezziinn/repos?per_page=100&sort=updated`
+- `https://api.github.com/users/asafeponciano`
+- `https://api.github.com/users/asafeponciano/repos?per_page=100&sort=updated`
 
 São exibidos repositórios públicos originais, sem associar automaticamente os projetos descritos a repositórios não confirmados. A API pública possui limite de requisições.
 
