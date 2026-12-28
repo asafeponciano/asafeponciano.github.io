@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://asafeponciano.github.io/sitemap.xml
