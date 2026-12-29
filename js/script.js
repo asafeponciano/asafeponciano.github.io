@@ -65,7 +65,10 @@
       const visibleRepos = repositories.filter((repo) => !repo.fork).slice(0, 8);
       repoList.replaceChildren();
       if (!visibleRepos.length) {
-        repoList.innerHTML = '<p class="empty-state">Nenhum repositório público original encontrado.</p>';
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "Nenhum repositório público original encontrado.";
+        repoList.append(empty);
       } else {
         visibleRepos.forEach((repo) => {
           const article = document.createElement("article");
@@ -87,7 +90,10 @@
       status.textContent = "Dados atualizados pela API pública.";
     } catch (error) {
       status.textContent = error.message;
-      repoList.innerHTML = '<p class="empty-state">Os dados não estão disponíveis no momento. Acesse o perfil diretamente pelo GitHub.</p>';
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = "Os dados não estão disponíveis no momento. Acesse o perfil diretamente pelo GitHub.";
+      repoList.replaceChildren(empty);
     }
   }
   loadGithubProfile();
