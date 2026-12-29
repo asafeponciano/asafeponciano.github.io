@@ -40,7 +40,15 @@
   ];
   const wordTarget = $("#rotating-word");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (wordTarget && !reducedMotion) {
+  if (wordTarget && reducedMotion) {
+    // Com animações reduzidas no sistema, troca a palavra sem o efeito
+    // de digitação, para a linha não ficar parada numa área só.
+    let index = 0;
+    window.setInterval(() => {
+      index = (index + 1) % words.length;
+      wordTarget.textContent = words[index];
+    }, 3000);
+  } else if (wordTarget) {
     let wordIndex = 0;
     let charIndex = words[0].length;
     let deleting = true;
