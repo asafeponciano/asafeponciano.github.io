@@ -29,15 +29,46 @@
 
   $("#current-year").textContent = new Date().getFullYear();
 
-  const words = ["Infraestrutura", "Redes", "Automação", "Monitoramento"];
+  const words = [
+    "Infraestrutura",
+    "Redes e Segurança",
+    "Monitoramento",
+    "Servidores",
+    "Firewall",
+    "Automação",
+    "Backup e Continuidade"
+  ];
   const wordTarget = $("#rotating-word");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (wordTarget && !reducedMotion) {
-    let index = 0;
-    window.setInterval(() => {
-      index = (index + 1) % words.length;
-      wordTarget.textContent = words[index];
-    }, 2300);
+    let wordIndex = 0;
+    let charIndex = words[0].length;
+    let deleting = true;
+    const tick = () => {
+      const word = words[wordIndex];
+      let delay;
+      if (deleting) {
+        charIndex -= 1;
+        wordTarget.textContent = word.slice(0, charIndex);
+        delay = 45;
+        if (charIndex === 0) {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+          delay = 350;
+        }
+      } else {
+        const nextWord = words[wordIndex];
+        charIndex += 1;
+        wordTarget.textContent = nextWord.slice(0, charIndex);
+        delay = 85;
+        if (charIndex === nextWord.length) {
+          deleting = true;
+          delay = 2200;
+        }
+      }
+      window.setTimeout(tick, delay);
+    };
+    window.setTimeout(tick, 2200);
   }
 
   async function loadGithubProfile() {
